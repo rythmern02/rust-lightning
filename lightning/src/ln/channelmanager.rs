@@ -10866,7 +10866,10 @@ impl<
 										if entry.get().is_empty() {
 											entry.remove();
 										}
-										debug_assert!(found_blocker);
+										// Note that the blocker may already have been released by
+										// an earlier claim while an unrelated blocker still keeps
+										// this entry occupied (e.g. an in-progress MPP claim on
+										// the same downstream channel).
 									}
 								} else {
 									debug_assert!(false);
